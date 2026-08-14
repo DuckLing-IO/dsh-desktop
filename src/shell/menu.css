@@ -1,0 +1,132 @@
+:root {
+  color-scheme: light dark;
+  --menu-bg: #f7f7f8;
+  --menu-ink: #202123;
+  --menu-secondary: #737378;
+  --menu-border: rgba(0, 0, 0, 0.11);
+  --menu-hover: rgba(0, 0, 0, 0.065);
+  --menu-shadow: rgba(0, 0, 0, 0.18);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+:root[data-theme='dark'] {
+  --menu-bg: #2a2a2a;
+  --menu-ink: #f2f2f2;
+  --menu-secondary: #a2a2a8;
+  --menu-border: rgba(255, 255, 255, 0.11);
+  --menu-hover: rgba(255, 255, 255, 0.085);
+  --menu-shadow: rgba(0, 0, 0, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  color: var(--menu-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.menu-surface {
+  width: calc(100% - 12px);
+  margin: 5px 6px 7px;
+  padding: 6px;
+  border: 1px solid var(--menu-border);
+  border-radius: 10px;
+  background: var(--menu-bg);
+  box-shadow: 0 12px 32px var(--menu-shadow), 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.menu-item {
+  display: flex;
+  width: 100%;
+  height: 32px;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 10px;
+  gap: 20px;
+  color: var(--menu-ink);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  outline: none;
+}
+
+.menu-label {
+  height: 26px;
+  padding: 7px 10px 0;
+  color: var(--menu-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.menu-check {
+  width: 16px;
+  flex: 0 0 16px;
+  color: var(--menu-ink);
+  font-size: 10px;
+  text-align: center;
+}
+
+.menu-check.checkbox {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.menu-item-label {
+  min-width: 0;
+  flex: 1;
+}
+
+.menu-item:not(:disabled) {
+  cursor: default;
+}
+
+.menu-item:not(:disabled):hover,
+:root[data-input='keyboard'] .menu-item:not(:disabled):focus {
+  background: var(--menu-hover);
+}
+
+.menu-item:disabled {
+  color: var(--menu-secondary);
+  opacity: 0.48;
+}
+
+.menu-shortcut {
+  margin-left: auto;
+  color: var(--menu-secondary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-separator {
+  height: 9px;
+  margin: 0 6px;
+  border-top: 1px solid var(--menu-border);
+  transform: translateY(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-surface {
+    transform-origin: top left;
+    animation: menu-arrive 110ms cubic-bezier(.2, .8, .2, 1);
+  }
+
+  @keyframes menu-arrive {
+    from { opacity: 0; transform: translateY(-3px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}

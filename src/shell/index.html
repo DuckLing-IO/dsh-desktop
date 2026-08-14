@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self';">
+    <title>DSH Desktop</title>
+    <link rel="stylesheet" href="./shell.css">
+  </head>
+  <body data-phase="booting" data-theme="light">
+    <header class="titlebar" aria-label="应用标题栏">
+      <div class="brand" aria-label="DSH Desktop">
+        <span class="brand-mark"><img src="../../assets/app.png" alt=""></span>
+      </div>
+      <nav class="app-navigation" aria-label="应用导航与菜单">
+        <button id="navigate-back" class="navigation-button" type="button" aria-label="返回" title="返回" disabled>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m9.75 3.25-4.5 4.75 4.5 4.75M5.5 8h6"/></svg>
+        </button>
+        <button id="navigate-forward" class="navigation-button" type="button" aria-label="前进" title="前进" disabled>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6.25 3.25 4.5 4.75-4.5 4.75M10.5 8h-6"/></svg>
+        </button>
+        <button class="menu-trigger" type="button" data-menu="file" aria-haspopup="menu" aria-expanded="false">文件</button>
+        <button class="menu-trigger" type="button" data-menu="edit" aria-haspopup="menu" aria-expanded="false">编辑</button>
+        <button class="menu-trigger" type="button" data-menu="view" aria-haspopup="menu" aria-expanded="false">视图</button>
+        <button class="menu-trigger" type="button" data-menu="settings" aria-haspopup="menu" aria-expanded="false">设置</button>
+      </nav>
+      <div class="drag-region" aria-hidden="true"></div>
+      <div class="window-controls" role="group" aria-label="窗口控制">
+        <button id="minimize" class="window-button" type="button" aria-label="最小化" title="最小化">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5h8"/></svg>
+        </button>
+        <button id="maximize" class="window-button" type="button" aria-label="最大化" title="最大化">
+          <svg class="maximize-icon" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.25" y="2.25" width="7.5" height="7.5" rx=".6"/></svg>
+          <svg class="restore-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 3.25h4.75v4.8M3.25 4H8v4.75H3.25z"/></svg>
+        </button>
+        <button id="close" class="window-button close-button" type="button" aria-label="关闭" title="关闭">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 2.5 7 7m0-7-7 7"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="launch-surface">
+      <section id="loading-panel" class="status-panel" aria-live="polite">
+        <div class="hero-mark" aria-hidden="true">
+          <img src="../../assets/app.png" alt="">
+        </div>
+        <span id="loading-status" class="sr-only">正在启动 DeepSeek Harness</span>
+      </section>
+
+      <section id="error-panel" class="error-panel" aria-live="assertive" hidden>
+        <div class="error-symbol" aria-hidden="true">!</div>
+        <p class="eyebrow">STARTUP INTERRUPTED</p>
+        <h1 id="error-title">DeepSeek Harness 未能启动</h1>
+        <p id="error-message" class="status-detail"></p>
+        <div id="port-owner" class="port-owner" hidden></div>
+        <details class="diagnostics">
+          <summary>查看诊断信息</summary>
+          <pre id="diagnostic-output"></pre>
+        </details>
+        <div class="actions">
+          <button id="retry" class="primary-action" type="button">重新检测</button>
+          <button id="select-dsh" class="secondary-action" type="button" hidden>选择源码目录</button>
+          <button id="install-dsh" class="secondary-action" type="button" hidden>查看官方安装说明</button>
+          <button id="quit" class="secondary-action" type="button">退出应用</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./shell.js"></script>
+  </body>
+</html>

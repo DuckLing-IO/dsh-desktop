@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Build and release outputs
+release/
+out/
+output/
+dist/
+*.nupkg
+RELEASES
+
+# Local runtime data
+.desktop-data/
+workspace/
+logs/
+*.log
+*.pid
+
+# Tests and temporary development artifacts
+tests/
+TEST_REPORT.md
+coverage/
+.nyc_output/
+.video-tools/
+tmp/
+temp/
+*.tmp
+*.mov
+*.mp4
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Package-manager diagnostics
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
